@@ -48,13 +48,26 @@
 
           <!-- About -->
           <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/' | relative_url }}">
+            <a class="nav-link" href="{{ '/#about' | relative_url }}">
               {{- about_title }}
               {% if page.permalink == '/' %}
                 <span class="sr-only">(current)</span>
               {% endif %}
             </a>
           </li>
+
+          <!-- Landing-page anchored sections (research / policy / discussions / teaching).
+               On the landing page these are pure in-page anchors; on subpages they navigate
+               back home and scroll to the section. -->
+          {% if page.permalink == '/' %}
+            {% assign anchor_prefix = '' %}
+          {% else %}
+            {% assign anchor_prefix = '/' | relative_url %}
+          {% endif %}
+          <li class="nav-item"><a class="nav-link" href="{{ anchor_prefix }}#research">research</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ anchor_prefix }}#policy">policy</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ anchor_prefix }}#discussions">discussions</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ anchor_prefix }}#teaching">teaching</a></li>
 
           <!-- Other pages -->
           {% assign sorted_pages = site.pages | sort: 'nav_order' %}

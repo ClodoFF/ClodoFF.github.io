@@ -184,6 +184,59 @@
 <script defer src="{{ '/assets/js/common.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/copy_code.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
 
+<!-- Landing-page scrollspy (inlined because jekyll-terser fails on this
+     Windows + Spanish locale and silently drops external JS files; inlining
+     guarantees the script ships in both local preview and the prod build).
+     No-op on other pages where the section IDs don't exist. -->
+<script>
+  (function () {
+    var ids = ['about', 'research', 'policy', 'discussions', 'teaching'];
+    var sections = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if (sections.length === 0) return;
+
+    var navItems = {};
+    ids.forEach(function (id) {
+      var link = document.querySelector(
+        '.navbar .nav-link[href="#' + id + '"], .navbar .nav-link[href$="/#' + id + '"]'
+      );
+      if (link) navItems[id] = link.closest('.nav-item');
+    });
+
+    var NAV_OFFSET = 110;
+    var current = null;
+
+    function setActive(id) {
+      if (id === current) return;
+      Object.keys(navItems).forEach(function (k) {
+        if (navItems[k]) navItems[k].classList.remove('active');
+      });
+      if (navItems[id]) navItems[id].classList.add('active');
+      current = id;
+    }
+
+    function update() {
+      var activeId = sections[0].id;
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top - NAV_OFFSET <= 0) {
+          activeId = sections[i].id;
+        } else {
+          break;
+        }
+      }
+      setActive(activeId);
+    }
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { update(); ticking = false; });
+    }, { passive: true });
+
+    update();
+  })();
+</script>
+
 <!-- Jupyter Open External Links New Tab -->
 <script defer src="{{ '/assets/js/jupyter_new_tab.js' | relative_url | bust_file_cache }}"></script>
 

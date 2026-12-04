@@ -11,6 +11,9 @@
   --global-text-color: #{v.$black-color};
   --global-text-color-light: #{v.$grey-color};
   --global-theme-color: #{v.$navy-color};
+  /* Inline text-link color — a brighter navy than the theme color so links
+     pop against body copy without losing the navy character. */
+  --global-link-color: #2851a3;
   --global-hover-color: #{v.$navy-color};
   --global-hover-text-color: #{v.$white-color};
   --global-footer-bg-color: #{v.$grey-color-dark};
@@ -81,6 +84,8 @@ html[data-theme="dark"] {
   --global-text-color: #{v.$grey-color-light};
   --global-text-color-light: #{v.$grey-color};
   --global-theme-color: #{v.$navy-color-light};
+  /* Brighter blue for inline text links in dark mode. */
+  --global-link-color: #a8c0e6;
   --global-hover-color: #{v.$navy-color-light};
   --global-hover-text-color: #{v.$white-color};
   --global-footer-bg-color: #{v.$grey-color-light};

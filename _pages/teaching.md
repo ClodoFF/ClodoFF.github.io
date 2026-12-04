@@ -3,7 +3,7 @@ layout: page
 permalink: /teaching/
 title: teaching
 description: Past teaching.
-nav: true
+nav: false  # hidden from navbar; teaching now lives as an anchored section on the landing page.
 nav_order: 3
 ---
 

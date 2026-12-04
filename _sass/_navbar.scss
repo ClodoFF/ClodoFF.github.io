@@ -69,11 +69,26 @@
 
   .navbar-nav .nav-item.active > .nav-link {
     background-color: inherit;
-    font-weight: bolder;
-    color: var(--global-theme-color);
+    font-weight: 600;
+    color: var(--global-link-color);
+    position: relative;
 
     &:hover {
       color: var(--global-hover-color);
+    }
+
+    /* Underline bar under the active tab — strongest visual cue for the
+       scrollspy-driven highlight. Centered horizontally with small inset
+       so the bar sits below the text rather than under the column padding. */
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: 0.35rem;
+      height: 2px;
+      background: var(--global-link-color);
+      border-radius: 1px;
     }
   }
 

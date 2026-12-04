@@ -1,0 +1,121 @@
+<style>
+  .profile-sidebar-row { margin-top: 1rem; }
+  .profile-sidebar-col { padding-top: 0.5rem; }
+  /* Aside must fill the column height so the sticky inner has scroll room. */
+  .profile-sidebar { display: block; height: 100%; }
+  .profile-sidebar-inner {
+    position: sticky;
+    top: 5rem;
+    text-align: center;
+    /* Inner top padding + .profile-sidebar-col padding-top (0.5rem) sums to
+       1.75rem, matching the .bio-facts margin-top in the right column so
+       the image's top edge lines up with the first "Current position" row. */
+    padding: 1.25rem 0.5rem 1rem;
+  }
+  .profile-sidebar-img {
+    width: 100%;
+    max-width: 170px;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--global-divider-color);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    margin: 0 auto 1.1rem;
+    display: block;
+  }
+  .profile-sidebar-name {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin: 0 0 0.6rem;
+    line-height: 1.2;
+  }
+  .profile-sidebar-name a {
+    color: var(--global-text-color);
+    text-decoration: none;
+  }
+  .profile-sidebar-name a:hover { color: var(--global-theme-color); }
+  .profile-sidebar-subtitle {
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--global-text-color-light);
+    margin: 0 0 0.15rem;
+  }
+  .profile-sidebar-subtitle-2 { margin-bottom: 1rem; }
+  .profile-sidebar-email {
+    margin: 0.15rem 0;
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+  .profile-sidebar-email a {
+    color: var(--global-link-color);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  }
+  .profile-sidebar-email a:hover { text-decoration-color: currentColor; }
+  .profile-sidebar-email a i { margin-left: 0.3rem; }
+  .profile-sidebar-social {
+    margin-top: 0.6rem;
+    font-size: 1.3rem;
+  }
+  .profile-sidebar-social a { margin: 0 0.3rem; }
+
+  .about-disclaimer {
+    font-size: 1em;
+    color: var(--global-text-color-light);
+    font-style: italic;
+    text-align: center;
+    margin: 1.5rem auto 0;
+    max-width: 90%;
+  }
+  .about-disclaimer strong {
+    text-decoration: underline;
+    font-style: normal;
+  }
+
+  @media (max-width: 767px) {
+    .profile-sidebar-inner {
+      position: static;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--global-divider-color);
+      margin-bottom: 1.5rem;
+    }
+    .profile-sidebar-img { max-width: 150px; }
+  }
+</style>
+
+<aside class="profile-sidebar">
+  <div class="profile-sidebar-inner">
+    {% assign sidebar_img = site.profile_image | default: 'prof_pic.jpg' %}
+    {% assign sidebar_img_path = sidebar_img | prepend: '/assets/img/' | relative_url %}
+    <img src="{{ sidebar_img_path }}" alt="{{ site.first_name }} {{ site.last_name }}" class="profile-sidebar-img" loading="eager">
+
+    <h2 class="profile-sidebar-name">
+      <a href="{{ '/' | relative_url }}">
+        {%- if site.first_name -%}{{ site.first_name }}{%- endif -%}
+        {%- if site.middle_name %} {{ site.middle_name }}{%- endif -%}
+        {%- if site.last_name %} {{ site.last_name }}{%- endif -%}
+      </a>
+    </h2>
+
+    {% if site.subtitle %}<p class="profile-sidebar-subtitle">{{ site.subtitle }}</p>{% endif %}
+    {% if site.subtitle2 %}<p class="profile-sidebar-subtitle profile-sidebar-subtitle-2">{{ site.subtitle2 }}</p>{% endif %}
+
+    {% assign socials = site.data.socials %}
+    {% if socials.email %}
+      <p class="profile-sidebar-email">
+        <a href="mailto:{{ socials.email }}" title="Email">Email me <i class="fa-solid fa-envelope"></i></a>
+      </p>
+    {% endif %}
+
+    <div class="profile-sidebar-social contact-icons">
+      {% if socials.scholar_userid %}<a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>{% endif %}
+      {% if socials.ideas_repec %}<a href="{{ socials.ideas_repec.url }}" title="{{ socials.ideas_repec.title }}"><i class="{{ socials.ideas_repec.logo }}"></i></a>{% endif %}
+      {% if socials.orcid_id %}<a href="https://orcid.org/{{ socials.orcid_id }}" title="ORCID"><i class="ai ai-orcid"></i></a>{% endif %}
+      {% if socials.linkedin_username %}<a href="https://www.linkedin.com/in/{{ socials.linkedin_username }}" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>{% endif %}
+      {% if socials.x_username %}<a href="https://twitter.com/{{ socials.x_username }}" title="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>{% endif %}
+      {% if socials.github_username %}<a href="https://github.com/{{ socials.github_username }}" title="GitHub"><i class="fa-brands fa-github"></i></a>{% endif %}
+    </div>
+  </div>
+</aside>

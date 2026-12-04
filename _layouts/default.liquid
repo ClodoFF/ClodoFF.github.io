@@ -22,7 +22,14 @@
 
     <!-- Content -->
     <div class="container mt-5" role="main">
-      {% if page.toc and page.toc.sidebar %}
+      {% if page.profile_sidebar %}
+        <div class="row profile-sidebar-row">
+          <div class="col-md-3 profile-sidebar-col">
+            {% include profile_sidebar.liquid %}
+          </div>
+          <div class="col-md-9 profile-content-col">{{ content }}</div>
+        </div>
+      {% elsif page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">
             <!-- main content area -->

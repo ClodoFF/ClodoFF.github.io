@@ -4,9 +4,10 @@
 
 @use "variables" as v;
 
-/* Site font stack: Crimson Pro (serif) for body, Inter (sans) for headings.
-   Override MDB Bootstrap's Roboto default. Roboto kept loaded as fallback for
-   any component that hard-codes it (some MDB widgets, navbar dropdowns). */
+/* Site font stack: Source Serif 4 (variable-axis serif) for body, Inter for
+   headings. Source Serif 4 is screen-optimized with an optical-size axis, so
+   it stays crisp at small UI sizes and fuller at display sizes. Roboto kept
+   loaded as MDB-component fallback. */
 body,
 .post,
 .bio-col,
@@ -14,8 +15,24 @@ p,
 li,
 blockquote,
 table {
-  font-family: "Crimson Pro", Georgia, "Times New Roman", serif !important;
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif !important;
   font-weight: 400;
+}
+
+/* Bump base body size — at 780px column width, 1.18rem reads more comfortably
+   than the original browser default (1rem). Cascades to most copy that
+   doesn't override its own size. */
+body {
+  font-size: 1.05rem;
+}
+
+/* Sharper text rendering — kerning + ligatures + grayscale antialiasing.
+   Most visible on Windows, where sub-pixel AA can otherwise look blocky. */
+body {
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6,
@@ -40,7 +57,7 @@ button {
 /* About-page bio block: bigger reading size, magazine-y rhythm, and the two
    custom classes used in _pages/about.md (bio-lead, bio-section-heading). */
 .bio-col {
-  font-size: 1.125rem;
+  font-size: 1.2rem;
   line-height: 1.7;
 }
 
@@ -57,28 +74,139 @@ button {
   color: var(--global-text-color);
 }
 
+/* Cap the width of the main content column on pages that show the persistent
+   left profile sidebar, so long lines don't stretch to the full Bootstrap col.
+   Narrower than the Bootstrap col-md-9 so the column reads like a magazine,
+   but wide enough to comfortably fit a publications row (thumbnail + entry). */
+.profile-content-col {
+  max-width: 780px;
+}
+
+/* "Download my CV" line that sits just below the bio-facts panel. */
+.bio-cv {
+  margin: 1.5rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.bio-cv a {
+  color: var(--global-link-color);
+}
+
+/* Greeting on its own line above the intro. Display serif (Cormorant) so it
+   echoes the page title and stands out from the body's Crimson Pro. */
+.bio-greeting {
+  font-family: "Cormorant", Georgia, "Times New Roman", serif !important;
+  font-size: 2.6rem;
+  font-weight: 600;
+  color: var(--global-theme-color);
+  letter-spacing: 0.005em;
+  line-height: 1.1;
+  margin: 1.5rem 0 1.4rem;
+}
+
+/* Lead paragraph that follows the greeting. Larger and softer than body. */
+.bio-intro {
+  font-size: 1.32rem;
+  line-height: 1.7;
+  margin: 0 0 1.85rem;
+  color: var(--global-text-color);
+}
+
+.bio-intro a {
+  color: var(--global-link-color);
+  font-weight: 600;
+}
+
+/* Top-of-page panel that wraps the welcome, intro paragraphs, bio-facts, and
+   CV link. Shared faint shaded background ties them into one unit. The
+   hairline border lifts it from "flat fill" to "deliberate card". */
+.bio-intro-panel {
+  background-color: rgba(0, 0, 0, 0.025);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  padding: 1.5rem 2rem 1.75rem;
+  margin: 1rem 0 2.5rem;
+}
+
+html[data-theme="dark"] .bio-intro-panel {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+/* Greeting sits flush at the top of the panel (the panel's own padding
+   provides the breathing room above it). */
+.bio-intro-panel .bio-greeting {
+  margin-top: 0;
+}
+
+/* CV-download line hugs the bio-facts grid above it. */
+.bio-intro-panel .bio-cv {
+  margin-top: 1.25rem;
+  margin-bottom: 0;
+}
+
 /* Tier-3 "facts panel" inside the bio. Each .bio-fact is a row with a small-caps
    navy label on the left and the value on the right. Stacks vertically on
-   mobile (<768 px). Hairline divider between rows. */
+   mobile (<768 px). Faint section background instead of row dividers. */
 .bio-facts {
   margin: 1.75rem 0 2rem;
+  padding: 0.5rem 1.5rem;
+  background-color: rgba(0, 0, 0, 0.025);
+  border-radius: 8px;
+}
+
+/* When bio-facts is nested inside .bio-intro-panel, the outer panel already
+   provides the shaded backdrop — drop the inner box and use a thin top
+   divider to separate it from the intro paragraphs. */
+.bio-intro-panel .bio-facts {
+  background-color: transparent;
+  padding: 1.5rem 0 0;
+  margin: 1.5rem 0 0.5rem;
+  border-top: 1px solid var(--global-divider-color);
+  border-radius: 0;
+}
+
+/* 2-column variant (.bio-facts-cols): renders rows side-by-side with the label
+   stacked on top of the value, instead of label-left / value-right. Explicit
+   2-col grid so the layout stays side-by-side at the narrow content width;
+   only collapses to one column on phones. */
+.bio-facts-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2rem;
+}
+
+.bio-facts-cols .bio-fact {
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.bio-facts-cols .bio-fact-label {
+  flex: 0 0 auto;
+  padding-top: 0;
+}
+
+@media (max-width: 575px) {
+  .bio-facts-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+html[data-theme="dark"] .bio-facts {
+  background-color: rgba(255, 255, 255, 0.035);
 }
 
 .bio-fact {
   display: flex;
   gap: 1.5rem;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--global-divider-color);
-}
-
-.bio-fact:last-child {
-  border-bottom: none;
+  padding: 1.15rem 0;
 }
 
 .bio-fact-label {
-  flex: 0 0 32%;
+  flex: 0 0 26%;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -88,12 +216,12 @@ button {
 
 .bio-fact-value {
   flex: 1 1 auto;
-  font-size: 1.05rem;
+  font-size: 1.12rem;
   line-height: 1.55;
 }
 
 .bio-fact-value a {
-  color: var(--global-theme-color);
+  color: var(--global-link-color);
 }
 
 .bio-fact-value ul {
@@ -113,11 +241,43 @@ button {
 }
 
 .bio-fact-value ul li::before {
-  content: "—";
+  content: "•";
+  position: absolute;
+  left: 0.25rem;
+  color: var(--global-theme-color);
+  font-weight: 700;
+}
+
+/* Sub-line under a bullet item (no marker, indented to align with item text). */
+.bio-fact-value ul li .bio-sub {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--global-text-color-light);
+  font-size: 0.9em;
+  letter-spacing: 0.01em;
+}
+
+/* Plain item: same row, no bullet marker. */
+.bio-fact-value ul li.bio-plain {
+  padding-left: 0;
+}
+.bio-fact-value ul li.bio-plain::before {
+  content: none;
+}
+
+/* Education items: replace the round bullet with an inline graduation-cap icon. */
+.bio-fact-value ul li.bio-edu {
+  padding-left: 1.6rem;
+}
+.bio-fact-value ul li.bio-edu::before {
+  content: none;
+}
+.bio-fact-value ul li.bio-edu > i:first-child {
   position: absolute;
   left: 0;
+  top: 0.35rem;
   color: var(--global-theme-color);
-  font-weight: 600;
+  font-size: 0.95em;
 }
 
 @media (max-width: 768px) {
@@ -138,6 +298,66 @@ button {
   height: auto;
   border-radius: 12px;
   border: 1px solid var(--global-divider-color);
+}
+
+/* Smooth in-page scrolling for anchor-link navigation (top nav → sections). */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Landing-page anchored sections — kramdown auto-generates id="research"
+   etc. on each top-level <h2> inside the section, so the h2 (not the wrapping
+   <section>) is the anchor target. Direct-child selectors (>) keep these
+   styles from leaking into the bibliography's nested year-group h2s and the
+   bib entries' h3 titles. */
+.landing-section > h2,
+#about {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Breathing room between consecutive section banners — replaces the explicit
+   .section-divider that previously sat between them. */
+.landing-section + .landing-section {
+  margin-top: 2.5rem;
+}
+/* Section title sits in its own shaded panel — same backdrop and rounded
+   corners as .bio-intro-panel so the section banners visually match the
+   intro block at the top of the page. Lighter weight + airier tracking
+   than a typical heading so they read as editorial chapter heads, not
+   bold buttons. */
+.landing-section > h2 {
+  font-family: "Cormorant", Georgia, "Times New Roman", serif !important;
+  font-weight: 500;
+  font-style: italic;
+  font-size: 2.4rem;
+  color: var(--global-theme-color);
+  letter-spacing: 0.01em;
+  background-color: rgba(0, 0, 0, 0.025);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  padding: 0.7rem 2rem;
+  margin: 0 0 1.75rem;
+}
+
+html[data-theme="dark"] .landing-section > h2 {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+/* Sub-headings inside a section (e.g. "Published & Accepted", "Working Papers")
+   — descendant selector since they may live inside the .publications wrapper.
+   bib.liquid doesn't emit h3 of its own, so this is safe. */
+.landing-section h3 {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--global-text-color-light);
+  margin: 2.25rem 0 1rem;
+}
+/* First h3 in a publications block hugs the parent h2 — no extra top margin. */
+.landing-section .publications > h3:first-child {
+  margin-top: 0.5rem;
 }
 
 /* CV + social icons sitting at the bottom of the bio column.
@@ -187,16 +407,34 @@ table {
 
 a,
 table.table a {
-  color: var(--global-theme-color);
+  color: var(--global-link-color);
+  font-weight: 500;
 
   &:hover {
-    color: var(--global-theme-color);
+    color: var(--global-link-color);
     text-decoration: underline;
   }
 
   &:hover:after :not(.nav-item.dropdown) {
     width: 100%;
   }
+}
+
+/* Subtle underline on inline content links — lifts them visually without
+   shouting. Buttons (.btn), social icons, navbar links, and bibliography
+   author/title links keep their own treatment. Hover bumps the underline
+   to full strength. */
+.bio-intro-panel a,
+.bio-cv a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+
+.bio-intro-panel a:hover,
+.bio-cv a:hover {
+  text-decoration-color: currentColor;
 }
 
 .table-dark {
