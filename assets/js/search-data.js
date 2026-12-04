@@ -9,21 +9,7 @@ ninja.data = [{
     handler: () => {
       window.location.href = "/";
     },
-  },{id: "nav-research-and-policy",
-          title: "research and policy",
-          description: "Published, working, and policy work. Section structure mirrors the previous Google Sites page.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/research-and-policy/";
-          },
-        },{id: "nav-teaching",
-          title: "teaching",
-          description: "Past teaching.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/teaching/";
-          },
-        },{id: "news-seminar-at-icae-universidad-complutense-de-madrid",
+  },{id: "news-seminar-at-icae-universidad-complutense-de-madrid",
           title: 'Seminar at ICAE — Universidad Complutense de Madrid.',
           description: "",
           section: "News",},{id: "news-presentation-at-the-workshop-on-empirical-macroeconomics-ghent",
