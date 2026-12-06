@@ -110,6 +110,15 @@
         font-size: 1.25rem;
         line-height: 1.35;
         letter-spacing: 0.003em;
+
+        // Linked titles a shade darker (heading navy) than coauthor links.
+        a {
+          color: var(--global-theme-color);
+
+          &:hover {
+            color: var(--global-hover-color);
+          }
+        }
       }
 
       // Authors and venue one step smaller than the title.
