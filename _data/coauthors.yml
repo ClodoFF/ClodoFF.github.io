@@ -66,4 +66,8 @@
     url: https://sites.google.com/view/hernanseoane
     affiliation: UC3M
 
-# "iancu": Ema Iancu — no website and no current affiliation confirmed (old NIER page is 404).
+"iancu":
+  # Ema (Emanuela) Iancu. No website: LinkedIn profile (URL given by Clodo, 2026-12-06).
+  # Current affiliation not confirmed, so none is shown.
+  - firstname: ["Ema", "E.", "Emanuela"]
+    url: https://se.linkedin.com/in/emanuelaiancu
