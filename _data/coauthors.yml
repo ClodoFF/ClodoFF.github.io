@@ -15,13 +15,16 @@
 
 "froemel":
   - firstname: ["Maren", "M."]
+    # Research Economist, Monetary and Financial Conditions (confirmed by Clodo, 2026-12-06).
+    # No personal website: link to LinkedIn once the profile URL is known (NBER page meanwhile).
     url: https://www.nber.org/people/maren_froemel
     affiliation: Bank of England
 
 "leiva":
-  # José Miguel Leiva Murillo. Was BBVA Research; 2025 sources say Santander CIB — unconfirmed.
+  # José Miguel Leiva Murillo. Affiliation confirmed by Clodo (2026-12-06).
   - firstname: ["J.M.", "J. M.", "José Miguel"]
     url: https://scholar.google.com/citations?user=mZn3e8wAAAAJ
+    affiliation: Banco Santander
 
 "nuno":
   - firstname: ["Galo", "G."]
