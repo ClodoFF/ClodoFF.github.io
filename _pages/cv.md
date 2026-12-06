@@ -3,11 +3,11 @@ layout: page
 permalink: /cv/
 title: cv
 description: Curriculum vitae.
-nav: false  # hidden from navbar; CV is reachable from the CV icon in the header (which links to the Drive PDF directly).
+nav: false  # hidden from navbar; CV is reachable from the CV icon in the header (which links to /assets/pdf/CV.pdf).
 # nav_order: 4
 ---
 
-My most recent CV is available [here](https://drive.google.com/file/d/1WZ6ONatHAH3HqBk_-qAQoSDqcS8MHh1y/view).
+My most recent CV is available [here]({{ site.data.socials.cv_pdf | relative_url }}).
 
 <!--
 Once you upload a PDF to assets/pdf/cv.pdf, replace this page's front-matter with:
