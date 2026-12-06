@@ -66,6 +66,13 @@
     {% assign is_discussion = false %}
     {% if entry.category == 'discussion' %}{% assign is_discussion = true %}{% endif %}
     {% assign author_count = entry.author_array | size %}
+    {%- comment -%} Research papers: the date goes on the author line (saves a line). {%- endcomment -%}
+    {% assign is_research = false %}
+    {% if entry.category == 'published' or entry.category == 'working' or entry.category == 'frozen' %}{% assign is_research = true %}{% endif %}
+    {% assign author_date = '' %}
+    {% if is_research and entry.year and entry.hide_date == nil %}
+      {% if entry.month %}{% assign author_date = entry.month | capitalize | append: ' ' | append: entry.year %}{% else %}{% assign author_date = entry.year %}{% endif %}
+    {% endif %}
     {% assign hide_author = false %}
     {% if author_count == 1 %}
       {% if entry.category == 'discussion' or entry.category == 'policy' %}{% assign hide_author = true %}{% endif %}
@@ -188,6 +195,7 @@
         >
         </i>
       {% endif %}
+      {%- if author_date != '' -%}<span class="author-date"> · {{ author_date }}</span>{%- endif -%}
     </div>
 
     <!-- Journal/Book title and date -->
@@ -231,7 +239,7 @@
       {% include hook/bib.liquid %}
     {% endif %}
     {% assign entrytype_text = entrytype | strip_html | strip %}
-    {% if entry.hide_date %}{% assign entrymonth = '' %}{% assign entryyear = '' %}{% endif %}
+    {% if entry.hide_date or is_research %}{% assign entrymonth = '' %}{% assign entryyear = '' %}{% endif %}
     {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
     {% if is_discussion %}
       <div class="periodical meta-line">
@@ -240,9 +248,12 @@
         {%- if entryyear != '' %} · {{ entrymonth | strip }}{{ entryyear }}{% endif -%}
       </div>
     {% else %}
-      <div class="periodical">
-        {{ periodical | strip }}{{ trailing_info }}
-      </div>
+      {% assign periodical_text = periodical | append: trailing_info | strip %}
+      {% if periodical_text != '' %}
+        <div class="periodical">
+          {{ periodical | strip }}{{ trailing_info }}
+        </div>
+      {% endif %}
       {% if entry.note %}
         <div class="periodical">
           {{ entry.note | strip }}

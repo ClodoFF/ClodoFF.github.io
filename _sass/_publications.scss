@@ -98,6 +98,12 @@
           }
         }
 
+        // Date of research papers, appended to the author line.
+        > span.author-date {
+          color: var(--global-text-color-light);
+          white-space: nowrap;
+        }
+
         // Own name: bold, no underline.
         > em {
           font-style: normal;
