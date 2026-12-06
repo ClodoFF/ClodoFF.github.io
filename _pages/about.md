@@ -74,7 +74,7 @@ disclaimer: >
 
 {% bibliography -f papers -q @*[category=working]* --group_by none %}
 
-### Frozen
+### Dormant
 
 {% bibliography -f papers -q @*[category=frozen]* --group_by none %}
 

@@ -23,7 +23,7 @@ nav_order: 2
 
 {% bibliography -f papers -q @*[category=working]* %}
 
-## Frozen Stuff
+## Dormant Stuff
 
 {% bibliography -f papers -q @*[category=frozen]* %}
 
