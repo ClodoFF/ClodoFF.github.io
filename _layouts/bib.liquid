@@ -58,9 +58,29 @@
 
   <!-- Entry bib key -->
   <div id="{{ entry.key }}" class="{% if has_thumbnail %}col-sm-10{% else %}col-sm-12{% endif %}">
+    {%- comment -%}
+      Discussions: the bib title is 'Discussion of: "Paper" (Authors)'. Show only the
+      paper title, and move the authors to a grey meta line with event and date.
+      Policy/discussions written by me alone hide the (redundant) author line.
+    {%- endcomment -%}
+    {% assign is_discussion = false %}
+    {% if entry.category == 'discussion' %}{% assign is_discussion = true %}{% endif %}
+    {% assign author_count = entry.author_array | size %}
+    {% assign hide_author = false %}
+    {% if author_count == 1 %}
+      {% if entry.category == 'discussion' or entry.category == 'policy' %}{% assign hide_author = true %}{% endif %}
+    {% endif %}
+    {% if is_discussion %}
+      {% assign disc_raw = entry.title | remove_first: 'Discussion of: ' | strip %}
+      {% assign disc_authors = disc_raw | regex_replace: '^.*\(([^()]*)\)\s*$', '\1' %}
+      {% if disc_authors == disc_raw %}{% assign disc_authors = '' %}{% endif %}
+      {% assign disc_title = disc_raw | regex_replace: '\s*\([^()]*\)\s*$', '' | regex_replace: '^[“"]\s*', '' | regex_replace: '\s*[”"]$', '' %}
+    {% endif %}
     <!-- Title (clickable when entry.html is set; optional non-link suffix via entry.title_note) -->
-    <div class="title">
-      {% if entry.html %}
+    <div class="title{% if is_discussion %} title-discussion{% endif %}">
+      {% if is_discussion %}
+        {{ disc_title }}
+      {% elsif entry.html %}
         {% if entry.html contains '://' %}
           <a href="{{ entry.html }}">{{ entry.title }}</a>
         {% else %}
@@ -72,7 +92,7 @@
       {% if entry.title_note %} <span class="title-note" style="font-style: italic; font-weight: 400; color: var(--global-text-color-light);">{{ entry.title_note }}</span>{% endif %}
     </div>
     <!-- Author -->
-    <div class="author">
+    <div class="author"{% if hide_author %} hidden{% endif %}>
       {% assign author_array_size = entry.author_array | size %}
 
       {% assign author_array_limit = author_array_size %}
@@ -179,6 +199,10 @@
       {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
     {% elsif thesis contains entry.type %}
       {% capture entrytype %}<em>{{ entry.school }}</em>{% endcapture %}
+    {% elsif entry.institution and entry.category == 'policy' %}
+      {% capture entrytype %}<em>{{ entry.institution }}{% if entry.series %}, {{ entry.series }}{% endif %}{% if entry.number %} No. {{ entry.number }}{% endif %}</em>{% endcapture %}
+    {% elsif entry.howpublished and entry.category == 'policy' %}
+      {% capture entrytype %}<em>{{ entry.howpublished }}</em>{% endcapture %}
     {% else %}
       {% capture entrytype %}{% endcapture %}
     {% endif %}
@@ -193,8 +217,14 @@
     {% if entry.location %}
       {% capture entrytype %}{{ entrytype }}{{ ", " }}{{ entry.location }}{% endcapture %}
     {% endif -%}
+    {% assign trailing_info = '' %}
     {% if entry.additional_info %}
-      {% capture entrytype %}{{ entrytype }}{{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' }}{% endcapture %}
+      {% if entry.category == 'policy' %}
+        {%- comment -%} policy: extra links (e.g. Spanish version) go after the date, separated by · {%- endcomment -%}
+        {% capture trailing_info %} · {{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endcapture %}
+      {% else %}
+        {% capture entrytype %}{{ entrytype }}{{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' }}{% endcapture %}
+      {% endif %}
     {% endif %}
     {% capture hook_exists %}{% file_exists _includes/hook/bib.liquid %}{% endcapture %}
     {% if hook_exists == 'true' %}
@@ -203,12 +233,22 @@
     {% assign entrytype_text = entrytype | strip_html | strip %}
     {% if entry.hide_date %}{% assign entrymonth = '' %}{% assign entryyear = '' %}{% endif %}
     {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
-    <div class="periodical">
-      {{ periodical | strip }}
-    </div>
-    <div class="periodical">
-      {{ entry.note | strip }}
-    </div>
+    {% if is_discussion %}
+      <div class="periodical meta-line">
+        {%- if disc_authors != '' -%}<span class="meta-authors">{{ disc_authors }}</span>{%- endif -%}
+        {%- if entry.howpublished -%}{% if disc_authors != '' %} · {% endif %}<em>{{ entry.howpublished }}</em>{%- endif -%}
+        {%- if entryyear != '' %} · {{ entrymonth | strip }}{{ entryyear }}{% endif -%}
+      </div>
+    {% else %}
+      <div class="periodical">
+        {{ periodical | strip }}{{ trailing_info }}
+      </div>
+      {% if entry.note %}
+        <div class="periodical">
+          {{ entry.note | strip }}
+        </div>
+      {% endif %}
+    {% endif %}
 
     <!-- Links/Buttons -->
     <div class="links">
@@ -229,7 +269,7 @@
       {% if entry.hal %}
         <a href="https://hal.science/{{ entry.hal }}" class="btn btn-sm z-depth-0" role="button">HAL</a>
       {% endif %}
-      {% if entry.bibtex_show %}
+      {% if entry.bibtex_show and entry.category != 'policy' %}
         <a class="bibtex btn btn-sm z-depth-0" role="button">Cite</a>
       {% endif %}
       {% if entry.html %}

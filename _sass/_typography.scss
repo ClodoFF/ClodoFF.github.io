@@ -320,28 +320,21 @@ html {
 .landing-section + .landing-section {
   margin-top: 2.5rem;
 }
-/* Section title sits in its own shaded panel — same backdrop and rounded
-   corners as .bio-intro-panel so the section banners visually match the
-   intro block at the top of the page. Lighter weight + airier tracking
-   than a typical heading so they read as editorial chapter heads, not
-   bold buttons. */
+/* Section title: no panel, just the editorial serif with a thin rule below,
+   so the heading and the entries under it read as one block. */
 .landing-section > h2 {
   font-family: "Cormorant", Georgia, "Times New Roman", serif !important;
   font-weight: 500;
   font-style: italic;
-  font-size: 2.4rem;
+  font-size: 2.3rem;
   color: var(--global-theme-color);
   letter-spacing: 0.01em;
-  background-color: rgba(0, 0, 0, 0.025);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 8px;
-  padding: 0.7rem 2rem;
-  margin: 0 0 1.75rem;
-}
-
-html[data-theme="dark"] .landing-section > h2 {
-  background-color: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.09);
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--global-divider-color);
+  border-radius: 0;
+  padding: 0 0 0.35rem;
+  margin: 0 0 1.5rem;
 }
 /* Sub-headings inside a section (e.g. "Published & Accepted", "Working Papers")
    — descendant selector since they may live inside the .publications wrapper.

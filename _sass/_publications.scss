@@ -71,6 +71,21 @@
         font-weight: 600;
         font-size: 1.15rem;
         line-height: 1.4;
+
+        // Discussions: paper title in a lighter weight (the section says what it is).
+        &.title-discussion {
+          font-weight: 500;
+        }
+      }
+
+      // Grey meta line under a discussion: authors · event · date.
+      .meta-line {
+        color: var(--global-text-color-light);
+        font-size: 0.95rem;
+
+        em {
+          font-style: italic;
+        }
       }
 
       .author {
@@ -83,9 +98,10 @@
           }
         }
 
+        // Own name: bold, no underline.
         > em {
-          border-bottom: 1px solid;
           font-style: normal;
+          font-weight: 600;
         }
 
         > span.more-authors {
@@ -100,23 +116,39 @@
         }
       }
 
+      // Links under each entry: small text links separated by "·" instead of boxed buttons.
       .links {
+        margin-top: 0.15rem;
+        font-size: 0.85rem;
+
         a.btn {
-          color: var(--global-text-color);
-          border: 1px solid var(--global-text-color);
-          padding-left: 1rem;
-          padding-right: 1rem;
-          padding-top: 0.25rem;
-          padding-bottom: 0.25rem;
-          margin-left: 0;
+          color: var(--global-theme-color);
+          background: none;
+          border: none;
+          box-shadow: none;
+          padding: 0;
+          margin: 0;
+          font-size: 0.85rem;
+          font-weight: 500;
+          text-transform: none;
+          letter-spacing: 0;
+          vertical-align: baseline;
 
           &:hover {
-            color: var(--global-theme-color);
-            border-color: var(--global-theme-color);
+            color: var(--global-hover-color);
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
           }
         }
+        a.btn + a.btn::before {
+          content: "·";
+          display: inline-block;
+          margin: 0 0.55rem;
+          color: var(--global-text-color-light);
+          text-decoration: none;
+        }
         a.award.btn {
-          border-color: var(--global-highlight-color);
+          color: var(--global-highlight-color);
         }
       }
 
