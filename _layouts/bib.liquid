@@ -96,7 +96,7 @@
       {% else %}
         {{ entry.title }}
       {% endif %}
-      {% if entry.title_note %} <span class="title-note" style="font-style: italic; font-weight: 400; color: var(--global-text-color-light);">{{ entry.title_note }}</span>{% endif %}
+      {% if entry.title_note %} <span class="title-note status-note">{{ entry.title_note }}</span>{% endif %}
     </div>
     <!-- Author -->
     <div class="author"{% if hide_author %} hidden{% endif %}>
@@ -231,7 +231,7 @@
         {%- comment -%} policy: extra links (e.g. Spanish version) go after the date, separated by · {%- endcomment -%}
         {% capture trailing_info %} · {{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endcapture %}
       {% else %}
-        {% capture entrytype %}{{ entrytype }}{{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' }}{% endcapture %}
+        {% capture entrytype %}{{ entrytype }}{% if is_research %}<span class="status-note">{% endif %}{{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if is_research %}</span>{% endif %}{% endcapture %}
       {% endif %}
     {% endif %}
     {% capture hook_exists %}{% file_exists _includes/hook/bib.liquid %}{% endcapture %}
