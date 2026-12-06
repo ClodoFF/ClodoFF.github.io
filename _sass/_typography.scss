@@ -95,9 +95,10 @@ button {
 /* Greeting on its own line above the intro. Display serif (Cormorant) so it
    echoes the page title and stands out from the body's Crimson Pro. */
 .bio-greeting {
-  font-family: "Cormorant", Georgia, "Times New Roman", serif !important;
-  font-size: 2.6rem;
-  font-weight: 600;
+  font-family: "Newsreader", "Source Serif 4", Georgia, serif !important;
+  font-optical-sizing: auto;
+  font-size: 2.3rem;
+  font-weight: 500;
   color: var(--global-theme-color);
   letter-spacing: 0.005em;
   line-height: 1.1;
@@ -323,12 +324,14 @@ html {
 /* Section title: no panel, just the editorial serif with a thin rule below,
    so the heading and the entries under it read as one block. */
 .landing-section > h2 {
-  font-family: "Cormorant", Georgia, "Times New Roman", serif !important;
+  font-family: "Newsreader", "Source Serif 4", Georgia, serif !important;
+  font-optical-sizing: auto;
   font-weight: 500;
-  font-style: italic;
-  font-size: 2.3rem;
+  font-style: normal;
+  font-variant: small-caps;
+  font-size: 2rem;
   color: var(--global-theme-color);
-  letter-spacing: 0.01em;
+  letter-spacing: 0.04em;
   background: none;
   border: none;
   border-bottom: 1px solid var(--global-divider-color);
