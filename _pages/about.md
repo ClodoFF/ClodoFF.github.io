@@ -27,10 +27,6 @@ disclaimer: >
   <h2 class="bio-greeting">Welcome!</h2>
 
   <p class="bio-intro">
-    On this website you will find my published and working papers, samples of policy work, discussions, as well as past teaching material.
-  </p>
-
-  <p class="bio-intro">
     I'm currently a Senior Research Economist at the <a href="https://www.bde.es" target="_blank">Banco de España</a> (Central Bank of Spain), within the Monetary Policy and International Economics Department. I also hold a Senior Fellow position at <a href="https://rednie.eco" target="_blank">RedNIE</a>. Before this, I worked at London Business School, the Bank of England, the Bank of Hungary, and Indra Group. I was born and raised in San Carlos de Bariloche (Patagonia, Argentina), and I'm therefore a fly fisherman and ski instructor.
   </p>
 

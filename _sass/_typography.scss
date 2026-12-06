@@ -304,6 +304,8 @@ html[data-theme="dark"] .bio-facts {
 /* Smooth in-page scrolling for anchor-link navigation (top nav → sections). */
 html {
   scroll-behavior: smooth;
+  /* Global scale: every rem-based size (text, headings, spacing) 5% smaller. */
+  font-size: 95%;
 }
 
 /* Landing-page anchored sections — kramdown auto-generates id="research"
