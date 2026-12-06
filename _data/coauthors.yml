@@ -1,34 +1,66 @@
-"adams":
-  - firstname: ["Edwin", "E.", "E. P.", "Edwin Plimpton"]
-    url: https://en.wikipedia.org/wiki/Edwin_Plimpton_Adams
+# Coauthors: link + current affiliation shown next to their names in research papers.
+# Key = last name, lowercase, no accents. `firstname` lists every spelling used in papers.bib.
+# Affiliations and links checked on 2026-12-06 (own website/CV first). Leave `affiliation`
+# out when it cannot be confirmed; the name is then shown with the link only.
 
-"podolsky":
-  - firstname: ["Boris", "B.", "B. Y.", "Boris Yakovlevich"]
-    url: https://en.wikipedia.org/wiki/Boris_Podolsky
+"cloyne":
+  - firstname: ["James", "J."]
+    url: https://jamescloyne.com
+    affiliation: UC Davis
 
-"rosen":
-  - firstname: ["Nathan", "N."]
-    url: https://en.wikipedia.org/wiki/Nathan_Rosen
+"surico":
+  - firstname: ["Paolo", "P."]
+    url: https://sites.google.com/site/paolosurico/
+    affiliation: LBS
 
-"bach":
-  - firstname: ["Johann Sebastian", "J. S."]
-    url: https://en.wikipedia.org/wiki/Johann_Sebastian_Bach
+"froemel":
+  - firstname: ["Maren", "M."]
+    url: https://www.nber.org/people/maren_froemel
+    affiliation: Bank of England
 
-  - firstname: ["Carl Philipp Emanuel", "C. P. E."]
-    url: https://en.wikipedia.org/wiki/Carl_Philipp_Emanuel_Bach
+"leiva":
+  # José Miguel Leiva Murillo. Was BBVA Research; 2025 sources say Santander CIB — unconfirmed.
+  - firstname: ["J.M.", "J. M.", "José Miguel"]
+    url: https://scholar.google.com/citations?user=mZn3e8wAAAAJ
 
-"przibram":
-  - firstname: ["Karl"]
-    url: https://link.springer.com/article/10.1007/s00016-019-00242-z
+"nuno":
+  - firstname: ["Galo", "G."]
+    url: https://www.galonuno.com/
+    affiliation: IE University
 
-"schrodinger":
-  - firstname: ["Erwin"]
-    url: https://en.wikipedia.org/wiki/Erwin_Schr%C3%B6dinger
+"ortiz":
+  - firstname: ["Alvaro", "Álvaro", "A."]
+    url: https://www.bbvaresearch.com/en/author/alvaroortiz/
+    affiliation: BBVA Research
 
-"lorentz":
-  - firstname: ["Hendrik Antoon"]
-    url: https://en.wikipedia.org/wiki/Hendrik_Lorentz
+"rodrigo":
+  - firstname: ["Tomasa", "T."]
+    url: https://www.bbvaresearch.com/en/author/tomasarodrigo/
+    affiliation: BBVA Research
 
-"planck":
-  - firstname: ["Max"]
-    url: https://en.wikipedia.org/wiki/Max_Planck
+"vazquez":
+  - firstname: ["Sirenia", "S."]
+    url: https://www.bbvaresearch.com/en/author/sireniavazquez
+    affiliation: BBVA Research
+
+"pica":
+  - firstname: ["Stefano", "S."]
+    url: https://www.stefanopica.com/
+    affiliation: Banca d'Italia
+
+"galvez":
+  - firstname: ["Julio", "J."]
+    url: https://sites.google.com/view/juliogalvezresearch/
+    affiliation: CUNEF
+
+"pidkuyko":
+  - firstname: ["Myroslav", "M."]
+    url: https://sites.google.com/site/myroslavpidkuyko/home
+    affiliation: JRC, European Commission
+
+"seoane":
+  - firstname: ["Hernán D.", "Hernán", "Hernan D.", "Hernan", "H."]
+    url: https://sites.google.com/view/hernanseoane
+    affiliation: UC3M
+
+# "iancu": Ema Iancu — no website and no current affiliation confirmed (old NIER page is 404).

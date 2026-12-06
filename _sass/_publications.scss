@@ -67,15 +67,20 @@
         }
       }
 
+      // Paper titles in Newsreader (editorial serif), medium weight.
       .title {
-        font-weight: 600;
-        font-size: 1.15rem;
-        line-height: 1.4;
+        font-family: "Newsreader", "Source Serif 4", Georgia, serif;
+        font-optical-sizing: auto;
+        font-weight: 500;
+        font-size: 1.2rem;
+        line-height: 1.35;
+        letter-spacing: 0.003em;
+      }
 
-        // Discussions: paper title in a lighter weight (the section says what it is).
-        &.title-discussion {
-          font-weight: 500;
-        }
+      // Authors and venue one step smaller than the title.
+      .author,
+      .periodical {
+        font-size: 0.92em;
       }
 
       // Status notes ("[draft coming soon]", "new version coming soon…"): same sans-serif
@@ -112,6 +117,12 @@
             border-bottom-style: solid;
             text-decoration: none;
           }
+        }
+
+        // Coauthor's current affiliation, after the (linked) name.
+        > span.coauthor-affiliation {
+          color: var(--global-text-color-light);
+          font-size: 0.92em;
         }
 
         // Date of research papers, appended to the author line.
