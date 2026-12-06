@@ -36,8 +36,43 @@
     padding: 0;
     margin-top: 0;
 
+    // A: each paper separated by a thin rule (journal table-of-contents look).
+    > li {
+      margin-bottom: 0;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--global-divider-color);
+
+      &:first-child {
+        padding-top: 0.4rem;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+
+    // B: status "spine" in the left margin of research papers.
+    //    published = theme navy · working papers & projects = light blue · dormant = grey.
+    .row[class*="entry-cat-"] > [id] {
+      border-left: 3px solid transparent;
+      padding-left: 0.9rem;
+    }
+    .row.entry-cat-published > [id] {
+      border-left-color: var(--global-theme-color);
+    }
+    .row.entry-cat-working > [id] {
+      border-left-color: #8da4c8;
+    }
+    .row.entry-cat-frozen > [id] {
+      border-left-color: var(--global-divider-color);
+    }
+    .row.entry-cat-policy > [id],
+    .row.entry-cat-discussion > [id] {
+      border-left: none;
+      padding-left: 15px;
+    }
+
     li {
-      margin-bottom: 1rem;
 
       .preview {
         display: inline-block;
