@@ -55,7 +55,7 @@
     </div>
 
     <!-- Footer -->
-    {% include footer.liquid %}
+    {% unless site.show_footer == false %}{% include footer.liquid %}{% endunless %}
 
     <!-- JavaScripts -->
     {% include scripts.liquid %}

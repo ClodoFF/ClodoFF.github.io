@@ -60,7 +60,8 @@ external_services:
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: true
+footer_fixed: false
+show_footer: false # hide the copyright/credits footer (disclaimer lives on the about page)
 search_enabled: true
 socials_in_search: true
 posts_in_search: true
