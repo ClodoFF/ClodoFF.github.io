@@ -19,7 +19,7 @@ nav_order: 2
 
 {% bibliography -f papers -q @*[category=published]* %}
 
-## Working Papers
+## Working Papers & Projects
 
 {% bibliography -f papers -q @*[category=working]* %}
 

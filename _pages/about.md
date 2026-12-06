@@ -70,7 +70,7 @@ disclaimer: >
 
 {% bibliography -f papers -q @*[category=published]* --group_by none %}
 
-### Working Papers
+### Working Papers & Projects
 
 {% bibliography -f papers -q @*[category=working]* --group_by none %}
 
