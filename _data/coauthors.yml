@@ -16,8 +16,8 @@
 "froemel":
   - firstname: ["Maren", "M."]
     # Research Economist, Monetary and Financial Conditions (confirmed by Clodo, 2026-12-06).
-    # No personal website: link to LinkedIn once the profile URL is known (NBER page meanwhile).
-    url: https://www.nber.org/people/maren_froemel
+    # No personal website: LinkedIn profile (URL given by Clodo).
+    url: https://uk.linkedin.com/in/maren-froemel
     affiliation: Bank of England
 
 "leiva":
