@@ -11,7 +11,7 @@
     {% assign has_thumbnail = true %}
   {% endif %}
 {% endif %}
-<div class="row entry-cat-{{ entry.category }}"{% if entry.topics %} data-topics="{{ entry.topics }}"{% endif %}>
+<div class="row entry-cat-{{ entry.category }}">
   {% if has_thumbnail %}
     <div class="col col-sm-2 abbr">
       {%- if entry.abbr -%}
