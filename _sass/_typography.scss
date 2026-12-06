@@ -122,8 +122,9 @@ button {
    CV link. Shared faint shaded background ties them into one unit. The
    hairline border lifts it from "flat fill" to "deliberate card". */
 .bio-intro-panel {
-  background-color: rgba(0, 0, 0, 0.025);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  /* Very light navy tint (light mode only; dark mode keeps its own rule below). */
+  background-color: #f2f5fa;
+  border: 1px solid rgba(31, 56, 100, 0.1);
   border-radius: 8px;
   padding: 1.5rem 2rem 1.75rem;
   margin: 1rem 0 2.5rem;
