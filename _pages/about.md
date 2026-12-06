@@ -86,9 +86,9 @@ disclaimer: >
 
 ## Policy
 
-<div class="publications" markdown="1">
+<div class="publications timeline" markdown="1">
 
-{% bibliography -f papers -q @*[category=policy]* --group_by none %}
+{% bibliography -f papers -q @*[category=policy]* --group_by year %}
 
 </div>
 
@@ -98,9 +98,9 @@ disclaimer: >
 
 ## Discussions
 
-<div class="publications" markdown="1">
+<div class="publications timeline" markdown="1">
 
-{% bibliography -f papers -q @*[category=discussion]* --group_by none %}
+{% bibliography -f papers -q @*[category=discussion]* --group_by year %}
 
 </div>
 
@@ -112,24 +112,60 @@ disclaimer: >
 
 ### Lectures & Short Courses
 
-**Topics in Econometrics: Simulation-Based Estimation of Dynamic Models** (PhD, London Business School &mdash; June 2016, 2017, 2018)
-Main lecturer: Paolo Surico. *Materials to be added: Lecture 1, Lecture 2.*
-
-**Numerical Solution of General Equilibrium Models with Heterogeneous Households** (Bank of England, April 2013)
-*Materials to be added: short notes and slides.*
-
-**Topics in Applied Dynamic Programming** &mdash; guest lecturer (PhD, European University Institute, May 2012)
-Main lecturers: R. Cooper and J. Adda. *Materials to be added: slides.*
-
-**Background Course in Probability Theory and Statistics** (PhD, European University Institute, August&ndash;September 2009)
-*Materials to be added: outline, lecture notes, slides, problem sets 1&ndash;3, student evaluations.*
+<div class="tl-list">
+  <div class="tl-item">
+    <div class="tl-year">2016&ndash;18</div>
+    <div class="tl-body">
+      <div class="tl-title">Topics in Econometrics: Simulation-Based Estimation of Dynamic Models</div>
+      <div class="tl-meta">PhD, London Business School &middot; June 2016, 2017, 2018</div>
+      <div class="tl-note">Main lecturer: Paolo Surico. <em>Materials to be added: Lecture 1, Lecture 2.</em></div>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2013</div>
+    <div class="tl-body">
+      <div class="tl-title">Numerical Solution of General Equilibrium Models with Heterogeneous Households</div>
+      <div class="tl-meta">Bank of England &middot; April 2013</div>
+      <div class="tl-note"><em>Materials to be added: short notes and slides.</em></div>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2012</div>
+    <div class="tl-body">
+      <div class="tl-title">Topics in Applied Dynamic Programming <span class="tl-role">guest lecturer</span></div>
+      <div class="tl-meta">PhD, European University Institute &middot; May 2012</div>
+      <div class="tl-note">Main lecturers: R. Cooper and J. Adda. <em>Materials to be added: slides.</em></div>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2009</div>
+    <div class="tl-body">
+      <div class="tl-title">Background Course in Probability Theory and Statistics</div>
+      <div class="tl-meta">PhD, European University Institute &middot; August&ndash;September 2009</div>
+      <div class="tl-note"><em>Materials to be added: outline, lecture notes, slides, problem sets 1&ndash;3, student evaluations.</em></div>
+    </div>
+  </div>
+</div>
 
 ### Teaching Assistance
 
-**Core Macroeconomics** (first-year PhD, London Business School, October&ndash;December 2016)
-Main lecturer: Bartosz Mackowiak.
-
-**Money and Banking** (undergraduate, New York University &mdash; Florence Campus, February&ndash;May 2012)
-Main lecturer: G. Gallo. *Materials to be added: problem sets 1&ndash;5.*
+<div class="tl-list">
+  <div class="tl-item">
+    <div class="tl-year">2016</div>
+    <div class="tl-body">
+      <div class="tl-title">Core Macroeconomics</div>
+      <div class="tl-meta">First-year PhD, London Business School &middot; October&ndash;December 2016</div>
+      <div class="tl-note">Main lecturer: Bartosz Mackowiak.</div>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2012</div>
+    <div class="tl-body">
+      <div class="tl-title">Money and Banking</div>
+      <div class="tl-meta">Undergraduate, New York University &mdash; Florence Campus &middot; February&ndash;May 2012</div>
+      <div class="tl-note">Main lecturer: G. Gallo. <em>Materials to be added: problem sets 1&ndash;5.</em></div>
+    </div>
+  </div>
+</div>
 
 </section>

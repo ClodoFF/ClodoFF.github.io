@@ -107,7 +107,7 @@
         font-family: "Newsreader", "Source Serif 4", Georgia, serif;
         font-optical-sizing: auto;
         font-weight: 500;
-        font-size: 1.2rem;
+        font-size: 1.25rem;
         line-height: 1.35;
         letter-spacing: 0.003em;
       }
@@ -115,7 +115,7 @@
       // Authors and venue one step smaller than the title.
       .author,
       .periodical {
-        font-size: 0.92em;
+        font-size: 0.86em;
       }
 
       // Status notes ("[draft coming soon]", "new version coming soon…"): same sans-serif
@@ -137,7 +137,7 @@
       // Grey meta line under a discussion: authors · event · date.
       .meta-line {
         color: var(--global-text-color-light);
-        font-size: 0.95rem;
+        font-size: 0.88rem;
 
         em {
           font-style: italic;
@@ -296,4 +296,127 @@
 .citation,
 .citation-number {
   color: var(--global-theme-color);
+}
+
+// ---------------------------------------------------------------------------
+// Light timeline (Policy, Discussions, Teaching): year in the left margin,
+// a thin vertical rule and a small dot opening each year.
+// ---------------------------------------------------------------------------
+$tl-year-col: 4.6rem;
+
+@mixin tl-year-label {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--global-theme-color);
+}
+
+@mixin tl-dot {
+  content: "";
+  position: absolute;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--global-theme-color);
+  box-shadow: 0 0 0 3px var(--global-bg-color);
+}
+
+.publications.timeline {
+  h2.bibliography {
+    @include tl-year-label;
+    float: left;
+    clear: left;
+    width: $tl-year-col;
+    margin: 0;
+    padding: 0.55rem 0 0;
+    border: none;
+    text-align: left;
+  }
+
+  ol.bibliography {
+    position: relative;
+    margin-left: $tl-year-col;
+    padding-left: 1.4rem;
+    border-left: 1px solid var(--global-divider-color);
+
+    &::before {
+      @include tl-dot;
+      top: 0.85rem;
+    }
+  }
+}
+
+.tl-list {
+  margin-bottom: 1.5rem;
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: $tl-year-col 1fr;
+  }
+
+  .tl-year {
+    @include tl-year-label;
+    padding-top: 0.55rem;
+  }
+
+  .tl-body {
+    position: relative;
+    padding: 0.4rem 0 1rem 1.4rem;
+    border-left: 1px solid var(--global-divider-color);
+
+    &::before {
+      @include tl-dot;
+      top: 0.85rem;
+    }
+  }
+
+  .tl-item + .tl-item .tl-body {
+    border-top: none;
+  }
+
+  .tl-title {
+    font-family: "Newsreader", "Source Serif 4", Georgia, serif;
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
+
+  .tl-role {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.75rem;
+    color: var(--global-text-color-light);
+    margin-left: 0.3rem;
+    vertical-align: 0.15em;
+    white-space: nowrap;
+  }
+
+  .tl-meta {
+    font-size: 0.86em;
+    color: var(--global-text-color-light);
+  }
+
+  .tl-note {
+    font-size: 0.86em;
+  }
+}
+
+@media (max-width: 576px) {
+  .publications.timeline {
+    h2.bibliography {
+      float: none;
+      width: auto;
+      padding-top: 1rem;
+    }
+    ol.bibliography {
+      margin-left: 0;
+    }
+  }
+  .tl-list .tl-item {
+    grid-template-columns: 1fr;
+  }
+  .tl-list .tl-year {
+    padding-left: 1.4rem;
+  }
 }
