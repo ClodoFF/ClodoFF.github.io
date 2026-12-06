@@ -246,7 +246,7 @@
     {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
     {% if is_discussion %}
       <div class="periodical meta-line">
-        {%- if disc_authors != '' -%}<span class="meta-authors">{{ disc_authors }}</span>{%- endif -%}
+        {%- if disc_authors != '' -%}<span class="meta-authors">{{ disc_authors }}</span>{% if entry.discussed_affiliation %} <span class="coauthor-affiliation">({{ entry.discussed_affiliation }})</span>{% endif %}{%- endif -%}
         {%- if entry.howpublished -%}{% if disc_authors != '' %} · {% endif %}<em>{{ entry.howpublished }}</em>{%- endif -%}
         {%- if entryyear != '' %} · {{ entrymonth | strip }}{{ entryyear }}{% endif -%}
       </div>

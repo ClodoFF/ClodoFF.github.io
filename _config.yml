@@ -330,6 +330,7 @@ filtered_bibtex_keywords:
     code,
     coverage,
     dimensions,
+    discussed_affiliation,
     eprint,
     google_scholar_id,
     hal,
