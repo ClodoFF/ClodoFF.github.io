@@ -70,7 +70,7 @@
     {% assign is_research = false %}
     {% if entry.category == 'published' or entry.category == 'working' or entry.category == 'frozen' %}{% assign is_research = true %}{% endif %}
     {% assign author_date = '' %}
-    {% if is_research and entry.year and entry.hide_date == nil %}
+    {% if is_research and entry.year and entry.hide_date == nil and entry.type != 'article' %}
       {% if entry.month %}{% assign author_date = entry.month | capitalize | append: ' ' | append: entry.year %}{% else %}{% assign author_date = entry.year %}{% endif %}
     {% endif %}
     {% assign hide_author = false %}
@@ -102,6 +102,36 @@
     <div class="author"{% if hide_author %} hidden{% endif %}>
       {% assign author_array_size = entry.author_array | size %}
 
+      {%- if is_research -%}
+        {%- comment -%} Research papers: "with A (X), B (Y), and C (Z)"; my own name is dropped. {%- endcomment -%}
+        {%- assign co_total = 0 -%}
+        {%- for author in entry.author_array -%}
+          {%- assign al = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+          {%- unless site.scholar.last_name contains al and site.scholar.first_name contains author.first -%}{%- assign co_total = co_total | plus: 1 -%}{%- endunless -%}
+        {%- endfor -%}
+        {%- if co_total > 0 -%}<span class="with-label">with </span>{%- endif -%}
+        {%- assign co_i = 0 -%}
+        {%- for author in entry.author_array -%}
+          {%- assign al = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+          {%- if site.scholar.last_name contains al and site.scholar.first_name contains author.first -%}{%- continue -%}{%- endif -%}
+          {%- assign co_i = co_i | plus: 1 -%}
+          {%- assign co_url = null -%}
+          {%- assign co_aff = null -%}
+          {%- assign co_key = al | downcase | remove_accents -%}
+          {%- if site.data.coauthors[co_key] -%}
+            {%- for coauthor in site.data.coauthors[co_key] -%}
+              {%- if coauthor.firstname contains author.first -%}{%- assign co_url = coauthor.url -%}{%- assign co_aff = coauthor.affiliation -%}{%- break -%}{%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+          {%- if co_i > 1 -%}
+            {%- if co_total > 2 -%}, {% else %} {% endif -%}
+            {%- if co_i == co_total -%}and {% endif -%}
+          {%- endif -%}
+          {%- if co_url -%}<a href="{{ co_url }}">{{ author.first }} {{ author.last }}</a>{%- else -%}{{ author.first }} {{ author.last }}{%- endif -%}
+          {%- if co_aff %} <span class="coauthor-affiliation">({{ co_aff }})</span>{%- endif -%}
+        {%- endfor -%}
+        {%- if author_date != '' -%}<span class="author-date">{% if co_total > 0 %} · {% endif %}{{ author_date }}</span>{%- endif -%}
+      {%- else -%}
       {% assign author_array_limit = author_array_size %}
       {% if site.max_author_limit and author_array_size > site.max_author_limit and is_research == false %}
         {% assign author_array_limit = site.max_author_limit %}
@@ -198,14 +228,19 @@
         >
         </i>
       {% endif %}
-      {%- if author_date != '' -%}<span class="author-date"> · {{ author_date }}</span>{%- endif -%}
+      {%- endif -%}
     </div>
 
     <!-- Journal/Book title and date -->
     {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
     {% assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' %}
     {% if entry.type == 'article' %}
-      {% capture entrytype %}<strong><em>{{ entry.journal }}</em></strong>{% endcapture %}
+      {%- capture entrytype -%}
+        <strong><em>{{ entry.journal }}</em></strong>
+        {%- if entry.volume %}, {{ entry.volume }}{% if entry.number %}({{ entry.number }}){% endif %}{% endif -%}
+        {%- if entry.pages %}, pp. {{ entry.pages | replace: '--', '–' }}{% endif -%}
+        {%- if entry.year %}, {% if entry.month %}{{ entry.month | capitalize }} {% endif %}{{ entry.year }}{% endif -%}
+      {%- endcapture -%}
     {% elsif proceedings contains entry.type %}
       {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
     {% elsif thesis contains entry.type %}

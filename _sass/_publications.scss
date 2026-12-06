@@ -159,6 +159,12 @@
           }
         }
 
+        // "with" before the coauthors of research papers.
+        > span.with-label {
+          color: var(--global-text-color-light);
+          font-style: italic;
+        }
+
         // Coauthor's current affiliation, after the (linked) name.
         > span.coauthor-affiliation {
           color: var(--global-text-color-light);
