@@ -204,7 +204,7 @@
   }
 }
 
-/* Top bar in the voice of the section headings: Newsreader small caps in navy,
+/* Top bar: Inter semibold in navy (Newsreader small caps read too thin here),
    with a thin navy rule along the top edge so the bar reads as a band rather
    than blank space. The search ("ctrl k") and theme buttons keep Inter. */
 .navbar {
@@ -212,11 +212,10 @@
 }
 
 nav.navbar.navbar-light .navbar-nav .nav-item > a.nav-link {
-  font-family: "Newsreader", "Source Serif 4", Georgia, serif !important;
-  font-variant: small-caps;
-  font-size: 1.14rem;
-  font-weight: 500;
-  letter-spacing: 0.045em;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--global-theme-color);
 
   &:hover {
@@ -225,7 +224,7 @@ nav.navbar.navbar-light .navbar-nav .nav-item > a.nav-link {
 }
 
 nav.navbar.navbar-light .navbar-nav .nav-item.active > a.nav-link {
-  font-weight: 650;
+  font-weight: 700;
   color: var(--global-theme-color);
 }
 
