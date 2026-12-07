@@ -521,3 +521,68 @@ blockquote {
     }
   }
 }
+
+/* Hover card on "San Carlos de Bariloche" in the intro: a photo of the
+   Llao Llao Peninsula appears under the name. Padding-top bridges the gap so
+   the pointer can move into the card (credit links) without it closing.
+   Shown only on devices that can hover; a tap just follows the map link. */
+.place-hover {
+  position: relative;
+  display: inline;
+}
+
+.place-card {
+  display: none;
+}
+
+@media (hover: hover) {
+  .place-card {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    z-index: 20;
+    width: 340px;
+    padding-top: 8px;
+    transform: translate(-50%, 4px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px 6px 0 0;
+      box-shadow: 0 10px 28px rgba(16, 30, 60, 0.22);
+    }
+  }
+
+  .place-caption {
+    display: block;
+    padding: 0.4rem 0.6rem 0.5rem;
+    background: var(--global-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-top: 0;
+    border-radius: 0 0 6px 6px;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: var(--global-text-color-light);
+    box-shadow: 0 10px 28px rgba(16, 30, 60, 0.22);
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  .place-hover:hover .place-card,
+  .place-hover:focus-within .place-card {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+  }
+}
