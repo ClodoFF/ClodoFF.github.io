@@ -103,9 +103,9 @@ disclaimer: >
 
 <section class="landing-section" markdown="1">
 
-## Teaching
+## Teaching & Outreach {#teaching}
 
-### Outreach & Central Bank Education
+### Central Bank Education
 
 <div class="tl-list">
   <div class="tl-item">
