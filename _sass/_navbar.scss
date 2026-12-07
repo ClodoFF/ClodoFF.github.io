@@ -187,7 +187,7 @@
   }
 }
 
-@media (min-width: 576px) {
+@media (min-width: 768px) {
   #light-toggle {
     transform: translateY(4px);
   }
@@ -202,4 +202,42 @@
   &:hover {
     color: var(--global-hover-color);
   }
+}
+
+/* Top bar in the voice of the section headings: Newsreader small caps in navy,
+   with a thin navy rule along the top edge so the bar reads as a band rather
+   than blank space. The search ("ctrl k") and theme buttons keep Inter. */
+.navbar {
+  border-top: 3px solid var(--global-theme-color);
+}
+
+nav.navbar.navbar-light .navbar-nav .nav-item > a.nav-link {
+  font-family: "Newsreader", "Source Serif 4", Georgia, serif !important;
+  font-variant: small-caps;
+  font-size: 1.14rem;
+  font-weight: 500;
+  letter-spacing: 0.045em;
+  color: var(--global-theme-color);
+
+  &:hover {
+    color: var(--global-hover-color);
+  }
+}
+
+nav.navbar.navbar-light .navbar-nav .nav-item.active > a.nav-link {
+  font-weight: 650;
+  color: var(--global-theme-color);
+}
+
+/* Dark mode: the light-navy theme colour is too faint at this size; lift it. */
+html[data-theme="dark"] nav.navbar.navbar-light .navbar-nav .nav-item > a.nav-link {
+  color: #b4c6e8;
+
+  &:hover {
+    color: #ffffff;
+  }
+}
+
+html[data-theme="dark"] nav.navbar.navbar-light .navbar-nav .nav-item.active > a.nav-link {
+  color: #dbe5f7;
 }
