@@ -1,0 +1,39 @@
+# Person profile for search engines (schema.org JSON-LD on the home page;
+# rendered in _includes/metadata.liquid). Keep the links current: they tell
+# Google which profiles belong to this website's owner.
+name: Clodomiro Ferreira
+alternate_names:
+  - Clodo Ferreira
+  - Clodo F. Ferreira
+  - Clodomiro Ferreira Mayorga
+given_name: Clodomiro
+family_name: Ferreira
+job_title: Senior Research Economist
+image: /assets/img/prof_pic.jpg
+works_for:
+  name: Banco de España
+  url: https://www.bde.es
+affiliations:
+  - name: Banco de España
+    url: https://www.bde.es
+  - name: RedNIE
+    url: https://rednie.eco
+alumni_of:
+  - European University Institute
+  - CEMFI
+  - Universidad de San Andrés
+knows_about:
+  - Macroeconomics
+  - Monetary policy
+  - Housing markets
+  - Mortgage markets
+  - Household finance
+  - Heterogeneous-agent models
+same_as:
+  - https://scholar.google.com/citations?user=76OpcOQAAAAJ
+  - https://ideas.repec.org/f/pfe533.html
+  - https://www.nber.org/people/clodomiro_ferreira
+  - https://www.bde.es/wbe/en/areas-actuacion/analisis-e-investigacion/investigadores/investigadores-orden-alfabetico/Ferreira_Mayorg_5a536c9ad53c861.html
+  - https://www.linkedin.com/in/clodoferreira
+  - https://twitter.com/ClodinFF
+  - https://github.com/ClodoFF

@@ -3,6 +3,8 @@
 # -----------------------------------------------------------------------------
 
 title: blank # if blank, full name will be used
+# Browser-tab / search-result title for the home page only (subpages keep "page | name").
+seo_title: Clodomiro (Clodo) Ferreira — Economist, Banco de España
 first_name: Clodo
 middle_name: F.
 last_name: Ferreira
@@ -75,9 +77,9 @@ max_width: 1100px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+og_image: https://clodoff.github.io/assets/img/prof_pic.jpg # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification

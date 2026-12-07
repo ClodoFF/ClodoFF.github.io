@@ -34,6 +34,8 @@
     {% else %}
       {{ page.title }} | {{ title }}
     {% endif %}
+  {% elsif site.seo_title %}
+    {{ site.seo_title }}
   {% else %}
     {{ title }}
   {% endif %}
@@ -55,7 +57,7 @@
   <!-- OpenGraph -->
   <meta property="og:site_name" content="{{ title }}">
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{% if page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
+  <meta property="og:title" content="{% if page.url == '/' and site.seo_title %}{{ site.seo_title }}{% elsif page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
   <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
   <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
   {% if page.og_image or site.og_image %}
@@ -65,7 +67,7 @@
 
   <!-- Twitter card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ title }}{% endif %}">
+  <meta name="twitter:title" content="{% if page.url == '/' and site.seo_title %}{{ site.seo_title }}{% elsif page.title %}{{ page.title }}{% else %}{{ title }}{% endif %}">
   <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
   {% if page.og_image or site.og_image %}
     <meta name="twitter:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
@@ -242,6 +244,34 @@
         {% endif %}
         "name": "{{ author_name }}",
         "@context": "https://schema.org"
+    }
+  </script>
+{% endif %}
+
+{% comment %}
+  Person profile for search engines (home page only). Tells Google that this
+  site, the Scholar/RePEc/NBER/Banco de España pages and the social profiles
+  all belong to the same person. Edit the data in _data/person.yml.
+{% endcomment %}
+{% if page.url == '/' and site.data.person %}
+  {% assign person = site.data.person %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": {{ person.name | jsonify }},
+      "alternateName": {{ person.alternate_names | jsonify }},
+      "givenName": {{ person.given_name | jsonify }},
+      "familyName": {{ person.family_name | jsonify }},
+      "jobTitle": {{ person.job_title | jsonify }},
+      "description": {{ site.description | strip | jsonify }},
+      "url": {{ site.url | append: site.baseurl | append: '/' | jsonify }},
+      "image": {{ person.image | prepend: site.baseurl | prepend: site.url | jsonify }},
+      "worksFor": {"@type": "Organization", "name": {{ person.works_for.name | jsonify }}, "url": {{ person.works_for.url | jsonify }}},
+      "affiliation": [{% for a in person.affiliations %}{"@type": "Organization", "name": {{ a.name | jsonify }}, "url": {{ a.url | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+      "alumniOf": [{% for a in person.alumni_of %}{"@type": "CollegeOrUniversity", "name": {{ a | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+      "knowsAbout": {{ person.knows_about | jsonify }},
+      "sameAs": {{ person.same_as | jsonify }}
     }
   </script>
 {% endif %}
