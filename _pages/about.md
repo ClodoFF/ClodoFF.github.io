@@ -105,6 +105,26 @@ disclaimer: >
 
 ## Teaching
 
+### Outreach & Central Bank Education
+
+<div class="tl-list">
+  <div class="tl-item">
+    <div class="tl-year">2022&ndash;</div>
+    <div class="tl-body">
+      <div class="tl-title">The Eurosystem's Monetary Policy: Concepts, Strategy and Implementation</div>
+      <div class="tl-meta">Banco de España &middot; course for secondary-school teachers, members of the judiciary and journalists</div>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2022&ndash;</div>
+    <div class="tl-body">
+      <div class="tl-title"><a href="https://generationeuro.eu/es-es/home" target="_blank">Generation €uro Students' Award</a> <span class="tl-role">jury member</span></div>
+      <div class="tl-meta">Banco de España / Eurosystem &middot; national secondary-school monetary-policy competition</div>
+      <div class="tl-note">Taught the participating teachers, who then prepared their student teams.</div>
+    </div>
+  </div>
+</div>
+
 ### Lectures & Short Courses
 
 <div class="tl-list">
