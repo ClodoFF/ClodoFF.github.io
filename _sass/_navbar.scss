@@ -240,3 +240,12 @@ html[data-theme="dark"] nav.navbar.navbar-light .navbar-nav .nav-item > a.nav-li
 html[data-theme="dark"] nav.navbar.navbar-light .navbar-nav .nav-item.active > a.nav-link {
   color: #dbe5f7;
 }
+
+/* Light mode: top bar in a light navy tint, one step stronger than the
+   About panel (#f2f5fa) so it reads as a band; opaque so text scrolling underneath doesn't show through.
+   Dark mode keeps the theme background. */
+html:not([data-theme="dark"]) .navbar {
+  background-color: #e9eff8;
+  opacity: 1;
+  border-bottom-color: rgba(31, 56, 100, 0.12);
+}
